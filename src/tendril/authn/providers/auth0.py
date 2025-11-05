@@ -1,6 +1,7 @@
 
 
 import os
+from functools import partial
 
 from tendril.config import AUTH0_NAMESPACE
 os.environ['AUTH0_RULE_NAMESPACE'] = AUTH0_NAMESPACE
@@ -44,13 +45,12 @@ auth = Auth0(domain=AUTH0_DOMAIN,
              api_audience=AUTH0_AUDIENCE,
              scopes=scopes.scopes)
 
-authn_dependency = auth.implicit_scheme
-AuthUserModel = Auth0User
-
 management_api_token = None
 
+AuthUserModel = Auth0User
+swagger_auth = auth.implicit_scheme
 
-def auth_spec(scopes=None):
+def security(scopes=None):
     kwargs = {}
     if scopes:
         kwargs['scopes'] = scopes
